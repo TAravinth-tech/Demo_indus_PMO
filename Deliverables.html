@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" /><meta name="robots" content="noindex, nofollow">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <meta name="description" content="INDUS PMO Project Controls Dashboard: one live platform for scope baseline, quantity approval, daily progress reports, schedule, change control, SPI, CPI and S-curve reporting for contractors, developers and project owners." />
+    <title>INDUS PMO Project Controls Dashboard | Live Project Performance Reporting</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
+  <link rel="apple-touch-icon" href="assets/favicon-192.png" />
+
+  <!-- bumped version so browsers fetch the new CSS -->
+  <link rel="stylesheet" href="css/styles.css?v=20261105" />
+  <link rel="stylesheet" href="css/home.css?v=20261219" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" />
+  <link rel="stylesheet" href="css/deliverables.css?v=2" />
+  <link rel="stylesheet" href="css/ref-header-footer.css?v=2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  
+      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Guarantees the font on every element, even if the CSS file is cached -->
+  <style>
+    html, body, button, input, select, textarea {
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3 { font-weight: 800; }
+  </style>
+
+  <script src="js/script.js?v=20261223" defer></script>
+  
+        <meta property="og:type" content="website" />
+    <meta property="og:title" content="INDUS PMO Project Controls Dashboard" />
+    <meta property="og:description" content="Scope, schedule, cost, daily progress and change control on one live dashboard." />
+    <meta property="og:image" content="https://demo.induspmo.com/assets/dashboard/dash-overview.webp" />
+    <meta property="og:url" content="https://demo.induspmo.com/index.html" />
+    <link rel="canonical" href="https://demo.induspmo.com/index.html" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
+<link rel="stylesheet" href="css/np-frame.css">
+</head>
+  <body>
+   <a class="skip-link" href="#main">Skip to content</a>
+<header class="np-hd" id="top"><div class="w">
+<a class="logo" href="index.html"><img src="images/logo.png" alt="Indus PMO home"></a><p><b>Brain &amp; Shield for Builders</b>Technical Project Controls</p>
+<nav aria-label="Main"><a href="index.html" id="n0">Home</a><a href="Deliverables.html" id="n1" aria-current="page">Deliverables</a><a href="Capabilities.html" id="n2">How It Works</a><a href="WhyINDUS.html" id="n3">Why Indus PMO</a><a class="btn" href="#demo">Demo Request</a></nav>
+</div></header>
+
+    <div class="modal-overlay" id="discuss-modal" aria-hidden="true" style="position:fixed;inset:0;z-index:9999;display:none;align-items:flex-start;justify-content:center;padding:24px 16px;background:rgba(15,23,42,.55);overflow-y:auto;">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="discuss-modal-title" style="position:relative;width:100%;max-width:640px;box-sizing:border-box;margin:auto;padding:32px 28px;background:#fff;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.25);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#1a2433;">
+    <button class="modal-close" type="button" aria-label="Close" style="position:absolute;top:16px;right:16px;width:36px;height:36px;padding:0;display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:#f1f4f8;color:#1a2433;cursor:pointer;">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+    </button>
+    <p class="eyebrow" style="display:inline-block;margin:0 0 12px;padding:4px 12px;border-radius:999px;background:#e8f0fe;color:#2563eb;font-size:13px;font-weight:700;letter-spacing:.04em;">INDUSPMO · PROJECT ENQUIRY</p>
+    <h2 id="discuss-modal-title" style="margin:0 0 10px;font-size:28px;line-height:1.2;font-weight:700;color:#14305c;">Request a Project Manpower Proposal</h2>
+    <p style="margin:0 0 20px;font-size:16px;line-height:1.6;color:#1a2433;">Share your project and technical resource requirements. Our team will review the details and prepare a tailored proposal.</p>
+    <hr style="border:0;border-top:1px solid #e5e9f0;margin:24px 0;" />
+
+    <form class="contact-form" id="modal-contact-form">
+
+      <!-- 1. Corporate & Contact Details -->
+      <fieldset style="border:0;margin:0;padding:0;min-width:0;">
+        <legend style="padding:0;margin:0 0 6px;font-size:20px;font-weight:700;color:#1a2433;">1. Corporate &amp; Contact Details</legend>
+        <p style="margin:0 0 14px;font-size:14px;color:#6b7280;">Please complete all mandatory fields.</p>
+        <div style="margin:0 0 20px;">
+          <label for="mf-company" style="display:block;margin:0 0 8px;font-size:15px;font-weight:600;color:#4a5568;">Company Legal Name *</label>
+          <input type="text" id="mf-company" name="company" placeholder="Enter company legal name" required style="width:100%;box-sizing:border-box;padding:16px 22px;border:1.5px solid #cfd6df;border-radius:999px;background:#fff;font-family:inherit;font-size:16px;line-height:1.3;color:#1a2433;outline:none;" />
+        </div>
+        <div style="margin:0 0 20px;">
+          <label for="mf-name" style="display:block;margin:0 0 8px;font-size:15px;font-weight:600;color:#4a5568;">Authorised Representative Name &amp; Title *</label>
+          <input type="text" id="mf-name" name="name" placeholder="e.g. John Smith – Project Director" required style="width:100%;box-sizing:border-box;padding:16px 22px;border:1.5px solid #cfd6df;border-radius:999px;background:#fff;font-family:inherit;font-size:16px;line-height:1.3;color:#1a2433;outline:none;" />
+        </div>
+        <div style="margin:0 0 20px;">
+          <label for="mf-email" style="display:block;margin:0 0 8px;font-size:15px;font-weight:600;color:#4a5568;">Corporate Email Address *</label>
+          <input type="email" id="mf-email" name="email" placeholder="name@company.com" required style="width:100%;box-sizing:border-box;padding:16px 22px;border:1.5px solid #cfd6df;border-radius:999px;background:#fff;font-family:inherit;font-size:16px;line-height:1.3;color:#1a2433;outline:none;" />
+        </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        <div style="margin:0 0 20px;">
+          <label for="mf-phone" style="display:block;margin:0 0 8px;font-size:15px;font-weight:600;color:#4a5568;">Contact Number</label>
+          <div style="display:flex;gap:10px;align-items:stretch;">
+            <select id="mf-phone-code" name="phone_code" aria-label="Country code" autocomplete="tel-country-code" style="width:100%;box-sizing:border-box;padding:16px 22px;border:1.5px solid #cfd6df;border-radius:999px;background:#fff;font-family:inherit;font-size:16px;line-height:1.3;color:#1a2433;outline:none;flex:0 0 auto;width:150px;padding-left:18px;padding-right:12px;cursor:pointer;">
+            <option value="+54">+54 Argentina</option>
+            <option value="+61">+61 Australia</option>
+            <option value="+43">+43 Austria</option>
+            <option value="+973">+973 Bahrain</option>
+            <option value="+880">+880 Bangladesh</option>
+            <option value="+32">+32 Belgium</option>
+            <option value="+55">+55 Brazil</option>
+            <option value="+1">+1 Canada</option>
+            <option value="+86">+86 China</option>
+            <option value="+45">+45 Denmark</option>
+            <option value="+20">+20 Egypt</option>
+            <option value="+33">+33 France</option>
+            <option value="+49">+49 Germany</option>
+            <option value="+852">+852 Hong Kong</option>
+            <option value="+91">+91 India</option>
+            <option value="+62">+62 Indonesia</option>
+            <option value="+353">+353 Ireland</option>
+            <option value="+39">+39 Italy</option>
+            <option value="+81">+81 Japan</option>
+            <option value="+962">+962 Jordan</option>
+            <option value="+254">+254 Kenya</option>
+            <option value="+965">+965 Kuwait</option>
+            <option value="+60">+60 Malaysia</option>
+            <option value="+52">+52 Mexico</option>
+            <option value="+977">+977 Nepal</option>
+            <option value="+31">+31 Netherlands</option>
+            <option value="+64">+64 New Zealand</option>
+            <option value="+234">+234 Nigeria</option>
+            <option value="+47">+47 Norway</option>
+            <option value="+968">+968 Oman</option>
+            <option value="+92">+92 Pakistan</option>
+            <option value="+63">+63 Philippines</option>
+            <option value="+974">+974 Qatar</option>
+            <option value="+966">+966 Saudi Arabia</option>
+            <option value="+65">+65 Singapore</option>
+            <option value="+27">+27 South Africa</option>
+            <option value="+82">+82 South Korea</option>
+            <option value="+34">+34 Spain</option>
+            <option value="+94">+94 Sri Lanka</option>
+            <option value="+46">+46 Sweden</option>
+            <option value="+41">+41 Switzerland</option>
+            <option value="+66">+66 Thailand</option>
+            <option value="+90">+90 Turkey</option>
+            <option value="+971">+971 United Arab Emirates</option>
+            <option value="+44">+44 United Kingdom</option>
+            <option value="+1" selected>+1 United States</option>
+            <option value="+84">+84 Vietnam</option>
+            </select>
+            <input type="tel" id="mf-phone" name="phone" inputmode="tel" autocomplete="tel-national" maxlength="20" pattern="[0-9\s\(\)\-]{6,20}" title="Digits only (spaces, brackets and dashes allowed), without the country code" placeholder="Phone number" style="width:100%;box-sizing:border-box;padding:16px 22px;border:1.5px solid #cfd6df;border-radius:999px;background:#fff;font-family:inherit;font-size:16px;line-height:1.3;color:#1a2433;outline:none;flex:1 1 auto;min-width:0;width:auto;" />
+          </div>
+        </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      </fieldset>
+      <hr style="border:0;border-top:1px solid #e5e9f0;margin:24px 0;" />
+
+      <!-- 2. Project Metadata -->
+      <fieldset style="border:0;margin:0;padding:0;min-width:0;">
+        <legend style="padding:0;margin:0 0 6px;font-size:20px;font-weight:700;color:#1a2433;">2. Project Metadata</legend>
+        <div style="margin:0 0 20px;">
+          <label for="mf-project" style="display:block;margin:0 0 8px;font-size:15px;font-weight:600;color:#4a5568;">Project Name / Identifier *</label>
+          <input type="text" id="mf-project" name="project_name" placeholder="e.g. Package A, Tower 1" required style="width:100%;box-sizing:border-box;padding:16px 22px;border:1.5px solid #cfd6df;border-radius:999px;background:#fff;font-family:inherit;font-size:16px;line-height:1.3;color:#1a2433;outline:none;" />
+        </div>
+        <div style="margin:0 0 20px;">
+          <span id="mf-sector-label" style="display:block;margin:0 0 8px;font-size:15px;font-weight:600;color:#4a5568;color:#1a2433;">Primary Asset Sector Involved * (Select all that apply)</span>
+          <div role="group" aria-labelledby="mf-sector-label">
+            <label style="display:flex;align-items:center;gap:12px;padding:8px 0;font-size:16px;color:#1a2433;cursor:pointer;"><input type="checkbox" name="sectors" value="PEB &amp; Industrial Hubs" style="width:20px;height:20px;margin:0;accent-color:#1d4ed8;flex:none;cursor:pointer;" />PEB &amp; Industrial Hubs</label>
+            <label style="display:flex;align-items:center;gap:12px;padding:8px 0;font-size:16px;color:#1a2433;cursor:pointer;"><input type="checkbox" name="sectors" value="Commercial Buildings &amp; Infrastructure" style="width:20px;height:20px;margin:0;accent-color:#1d4ed8;flex:none;cursor:pointer;" />Commercial Buildings &amp; Infrastructure</label>
+            <label style="display:flex;align-items:center;gap:12px;padding:8px 0;font-size:16px;color:#1a2433;cursor:pointer;"><input type="checkbox" name="sectors" value="MEP Coordination" style="width:20px;height:20px;margin:0;accent-color:#1d4ed8;flex:none;cursor:pointer;" />MEP Coordination</label>
+            <label style="display:flex;align-items:center;gap:12px;padding:8px 0;font-size:16px;color:#1a2433;cursor:pointer;"><input type="checkbox" name="sectors" value="Fit-Out &amp; Interior Architecture" style="width:20px;height:20px;margin:0;accent-color:#1d4ed8;flex:none;cursor:pointer;" />Fit-Out &amp; Interior Architecture</label>
+            <label style="display:flex;align-items:center;gap:12px;padding:8px 0;font-size:16px;color:#1a2433;cursor:pointer;"><input type="checkbox" name="sectors" value="Civil &amp; Structural Earthworks" style="width:20px;height:20px;margin:0;accent-color:#1d4ed8;flex:none;cursor:pointer;" />Civil &amp; Structural Earthworks</label>
+          </div>
+          <p id="mf-sector-error" role="alert" hidden style="margin:6px 0 0;font-size:13px;color:#c0392b;">Please select at least one sector.</p>
+        </div>
+        <div style="margin:0 0 20px;">
+          <label for="mf-timezone" style="display:block;margin:0 0 8px;font-size:15px;font-weight:600;color:#4a5568;">Target Time-Zone Synchronisation Required *</label>
+          <select id="mf-timezone" name="timezone" required style="width:100%;box-sizing:border-box;padding:16px 22px;border:1.5px solid #cfd6df;border-radius:999px;background:#fff;font-family:inherit;font-size:16px;line-height:1.3;color:#1a2433;outline:none;">
+            <option value="" selected disabled>Select preferred time zone</option>
+            
+            <option value="North America – ET">North America – Eastern Time (ET)</option>
+            <option value="North America – CT">North America – Central Time (CT)</option>
+            <option value="North America – MT">North America – Mountain Time (MT)</option>
+            <option value="North America – PT">North America – Pacific Time (PT)</option>
+            <option value="UK – GMT / BST">UK – GMT / BST</option>
+            <option value="Europe – CET / CEST">Europe – CET / CEST</option>
+            <option value="Middle East – GST / AST">Middle East – GST / AST</option>
+            <option value="Asia-Pacific – SGT / HKT / JST / AEST">Asia-Pacific – SGT / HKT / JST / AEST</option>
+            <option value="Other Global Time Zone – Custom Hours">Other Global Time Zone – Custom Hours</option>
+          </select>
+        </div>
+      </fieldset>
+      <hr style="border:0;border-top:1px solid #e5e9f0;margin:24px 0;" />
+
+      <!-- 3. Technical Resource Requirements -->
+      <fieldset style="border:0;margin:0;padding:0;min-width:0;">
+        <legend style="padding:0;margin:0 0 6px;font-size:20px;font-weight:700;color:#1a2433;">3. Technical Resource Requirements *</legend>
+        <p style="margin:0 0 14px;font-size:14px;color:#6b7280;">Expand a category and tick every role you need. You can select multiple roles across different categories, then specify the details for each one below.</p>
+
+        <div class="ip-cats" id="mf-roles" style="display:flex;flex-direction:column;gap:10px;">
+          <details class="ip-cat" data-cat-index="1" style="border:1.5px solid #cfd6df;border-radius:18px;background:#fff;overflow:hidden;">
+            <summary style="list-style:none;display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;font-size:16px;font-weight:600;color:#1a2433;user-select:none;"><span style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#e8f0fe;color:#2563eb;font-size:13px;font-weight:700;">1</span><span style="flex:1;min-width:0;">Planning &amp; Scheduling</span><span class="ip-cat-count" aria-live="polite" hidden style="flex:none;min-width:24px;padding:2px 9px;border-radius:999px;background:#1d4ed8;color:#fff;font-size:12px;font-weight:700;text-align:center;">0</span><svg class="ip-caret" style="flex:none;color:#6b7280;transition:transform .2s;" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
+            <div class="ip-cat-body" style="padding:2px 18px 12px;border-top:1px solid #eef1f5;" role="group" aria-label="Planning &amp; Scheduling roles">
+              <label class="ip-role" for="mf-cat-1-planning-engineer" style="display:flex;align-items:center;gap:12px;padding:9px 0;font-size:16px;color:#1a2433;cursor:pointer;"><input type="checkbox" id="mf-cat-1-planning-engineer" name="roles" value="Planning Engineer" data-cat="Planning &amp; Scheduling" data-slug="planning-scheduling--planning-engineer" style="width:20px;height:20px;margin:0;accent-color:#1d4ed8;flex:none;cursor:pointer;" /><span>Planning Engineer</span></label>
+              <label class="ip-role" for="mf-cat-1-scheduling-engineer" style="display:flex;align-items:center;gap:12px;padding:9px 0;font-size:16px;color:#1a2433;cursor:pointer;"><input type="checkbox" id="mf-cat-1-scheduling-engineer" name="roles" value="Scheduling Engineer" data-cat="Planning &amp; Scheduling" data-slug="planning-scheduling--scheduling-engineer" style="width:20px;height:20px;margin:0;accent-color:#1d4ed8;flex:none;cursor:pointer;" /><span>Scheduling Engineer</span></label>
+              <label class="ip-role" for="mf-cat-1-planning-scheduling-manager" style="display:flex;align-items:center;gap:12px;padding:9px 0;font-size:16px;color:#1a2433;cursor:pointer;"><input type="checkbox" id="mf-cat-1-planning-scheduling-manager" name="roles" value="Planning &amp; Scheduling Manager" data-cat="Planning &amp; Scheduling" data-slug="planning-scheduling--planning-scheduling-manager" style="width:20px;height:20px;margin:0;accent-color:#1d4ed8;flex:none;cursor:pointer;" /><span>Planning &amp; Scheduling Manager</span></label>
+            </div>
+          </details>
+          <details class="ip-cat" data-cat-index="2" style="border:1.5px solid #cfd6df;border-radius:18px;background:#fff;overflow:hidden;">
+            <summary style="list-style:none;display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;font-size:16px;font-weight:600;color:#1a2433;user-select:none;"><span style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#e8f0fe;color:#2563eb;font-size:13px;font-weight:700;">2</span><span style="flex:1;min-width:0;">Quantity Surveying / Estimation</span><span class="ip-cat-count" aria-live="polite" hidden style="flex:none;min-width:24px;padding:2px 9px;border-radius:999px;background:#1d4ed8;color:#fff;font-size:12px;font-weight:700;text-align:center;">0</span><svg class="ip-caret" style="flex:none;color:#6b7280;transition:transform .2s;" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
+            <div class="ip-cat-body" style="padding:2px 18px 12px;border-top:1px solid #eef1f5;" role="group" aria-label="Quantity Surveying / Estimation roles">
+              <label class="ip-role" for="mf-cat-2-qs-civil" style="display:flex;align-items:center;gap:12px;padding:9px 0;font-size:16px;color:#1a2433;cursor:pointer;"><input type="checkbox" id="mf-cat-2-qs-civil" name="roles" value="QS (Civil)" data-cat="Quantity Surveying / Estimation" data-slug="quantity-surveying-estimation--qs-civil" style="width:20px;height:20px;margin:0;accent-color:#1d4ed8;flex:none;cursor:pointer;" /><span>QS (Civil)</span></label>
+              <label class="ip-role" for="mf-cat-2-qs-peb" style="display:flex;align-items:center;gap:12px;padding:9px 0;font-size:16px;color:#1a2433;cursor:pointer;"><input type="checkbox" id="mf-cat-2-qs-peb" name="roles" value="QS (PEB)" data-cat="Quantity Surveying / Estimation" data-slug="quantity-surveying-estimation--qs-peb" style="width:20px;height:20px;margin:0;accent-color:#1d4ed8;flex:none;cursor:pointer;" /><span>QS (PEB)</span></label>
+              <label class="ip-role" for="mf-cat-2-qs-fit-out" style="display:flex;align-items:center;gap:12px;padding:9px 0;font-size:16px;color:#1a2433;cursor:pointer;"><input type="checkbox" id="mf-cat-2-qs-fit-out" name="roles" value="QS (Fit-Out)" data-cat="Quantity Surveying / Estimation" data-slug="quantity-surveying-estimation--qs-fit-out" style="width:20px;height:20px;margin:0;accent-color:#1d4ed8;flex:none;cursor:pointer;" /><span>QS (Fit-Out)</span></label>
+              <label class="ip-role" for="mf-cat-2-qs-roads" style="display:flex;align-items:center;gap:12px;padding:9px 0;font-size:16px;color:#1a2433;cursor:pointer;"><input type="checkbox" id="mf-cat-2-qs-roads" name="roles" value="QS (Roads)" data-cat="Quantity Surveying / Estimation" data-slug="quantity-surveying-estimation--qs-roads" style="width:20px;height:20px;margin:0;accent-color:#1d4ed8;flex:none;cursor:pointer;" /><span>QS (Roads)</span></label>
+              <label class="ip-role" for="mf-cat-2-qs-mep" style="display:flex;align-items:center;gap:12px;padding:9px 0;font-size:16px;color:#1a2433;cursor:pointer;"><input type="checkbox" id="mf-cat-2-qs-mep" name="roles" value="QS (MEP)" data-cat="Quantity Surveying / Estimation" data-slug="quantity-surveying-estimation--qs-mep" style="width:20px;height:20px;margin:0;accent-color:#1d4ed8;flex:none;cursor:pointer;" /><span>QS (MEP)</span></label>
+            </div>
+          </details>
+          <details class="ip-cat" data-cat-index="3" style="border:1.5px solid #cfd6df;border-radius:18px;background:#fff;overflow:hidden;">
+            <summary style="list-style:none;display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;font-size:16px;font-weight:600;color:#1a2433;user-select:none;"><span style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#e8f0fe;color:#2563eb;font-size:13px;font-weight:700;">3</span><span style="flex:1;min-width:0;">Costing</span><span class="ip-cat-count" aria-live="polite" hidden style="flex:none;min-width:24px;padding:2px 9px;border-radius:999px;background:#1d4ed8;color:#fff;font-size:12px;font-weight:700;text-align:center;">0</span><svg class="ip-caret" style="flex:none;color:#6b7280;transition:transform .2s;" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
+            <div class="ip-cat-body" style="padding:2px 18px 12px;border-top:1px solid #eef1f5;" role="group" aria-label="Costing roles">
+              <label class="ip-role" for="mf-cat-3-costing-engineer-civil" style="display:flex;align-items:center;gap:12px;padding:9px 0;font-size:16px;color:#1a2433;cursor:pointer;"><input type="checkbox" id="mf-cat-3-costing-engineer-civil" name="roles" value="Costing Engineer (Civil)" data-cat="Costing" data-slug="costing--costing-engineer-civil" style="width:20px;height:20px;margin:0;accent-color:#1d4ed8;flex:none;cursor:pointer;" /><span>Costing Engineer (Civil)</span></label>
+              <label class="ip-role" for="mf-cat-3-costing-engineer-mep" style="display:flex;align-items:center;gap:12px;padding:9px 0;font-size:16px;color:#1a2433;cursor:pointer;"><input type="checkbox" id="mf-cat-3-costing-engineer-mep" name="roles" value="Costing Engineer (MEP)" data-cat="Costing" data-slug="costing--costing-engineer-mep" style="width:20px;height:20px;margin:0;accent-color:#1d4ed8;flex:none;cursor:pointer;" /><span>Costing Engineer (MEP)</span></label>
+              <label class="ip-role" for="mf-cat-3-costing-engineer-fit-out" style="display:flex;align-items:center;gap:12px;padding:9px 0;font-size:16px;color:#1a2433;cursor:pointer;"><input type="checkbox" id="mf-cat-3-costing-engineer-fit-out" name="roles" value="Costing Engineer (Fit-Out)" data-cat="Costing" data-slug="costing--costing-engineer-fit-out" style="width:20px;height:20px;margin:0;accent-color:#1d4ed8;flex:none;cursor:pointer;" /><span>Costing Engineer (Fit-Out)</span></label>
+              <label class="ip-role" for="mf-cat-3-costing-engineer-peb" style="display:flex;align-items:center;gap:12px;padding:9px 0;font-size:16px;color:#1a2433;cursor:pointer;"><input type="checkbox" id="mf-cat-3-costing-engineer-peb" name="roles" value="Costing Engineer (PEB)" data-cat="Costing" data-slug="costing--costing-engineer-peb" style="width:20px;height:20px;margin:0;accent-color:#1d4ed8;flex:none;cursor:pointer;" /><span>Costing Engineer (PEB)</span></label>
+              <label class="ip-role" for="mf-cat-3-cost-control-engineer" style="display:flex;align-items:center;gap:12px;padding:9px 0;font-size:16px;color:#1a2433;cursor:pointer;"><input type="checkbox" id="mf-cat-3-cost-control-engineer" name="roles" value="Cost Control Engineer" data-cat="Costing" data-slug="costing--cost-control-engineer" style="width:20px;height:20px;margin:0;accent-color:#1d4ed8;flex:none;cursor:pointer;" /><span>Cost Control Engineer</span></label>
+            </div>
+          </details>
+          <details class="ip-cat" data-cat-index="4" style="border:1.5px solid #cfd6df;border-radius:18px;background:#fff;overflow:hidden;">
+            <summary style="list-style:none;display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;font-size:16px;font-weight:600;color:#1a2433;user-select:none;"><span style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#e8f0fe;color:#2563eb;font-size:13px;font-weight:700;">4</span><span style="flex:1;min-width:0;">Project Controls</span><span class="ip-cat-count" aria-live="polite" hidden style="flex:none;min-width:24px;padding:2px 9px;border-radius:999px;background:#1d4ed8;color:#fff;font-size:12px;font-weight:700;text-align:center;">0</span><svg class="ip-caret" style="flex:none;color:#6b7280;transition:transform .2s;" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
+            <div class="ip-cat-body" style="padding:2px 18px 12px;border-top:1px solid #eef1f5;" role="group" aria-label="Project Controls roles">
+              <label class="ip-role" for="mf-cat-4-project-controls-engineer" style="display:flex;align-items:center;gap:12px;padding:9px 0;font-size:16px;color:#1a2433;cursor:pointer;"><input type="checkbox" id="mf-cat-4-project-controls-engineer" name="roles" value="Project Controls Engineer" data-cat="Project Controls" data-slug="project-controls--project-controls-engineer" style="width:20px;height:20px;margin:0;accent-color:#1d4ed8;flex:none;cursor:pointer;" /><span>Project Controls Engineer</span></label>
+              <label class="ip-role" for="mf-cat-4-progress-monitoring-engineer" style="display:flex;align-items:center;gap:12px;padding:9px 0;font-size:16px;color:#1a2433;cursor:pointer;"><input type="checkbox" id="mf-cat-4-progress-monitoring-engineer" name="roles" value="Progress Monitoring Engineer" data-cat="Project Controls" data-slug="project-controls--progress-monitoring-engineer" style="width:20px;height:20px;margin:0;accent-color:#1d4ed8;flex:none;cursor:pointer;" /><span>Progress Monitoring Engineer</span></label>
+              <label class="ip-role" for="mf-cat-4-evm-specialist" style="display:flex;align-items:center;gap:12px;padding:9px 0;font-size:16px;color:#1a2433;cursor:pointer;"><input type="checkbox" id="mf-cat-4-evm-specialist" name="roles" value="EVM Specialist" data-cat="Project Controls" data-slug="project-controls--evm-specialist" style="width:20px;height:20px;margin:0;accent-color:#1d4ed8;flex:none;cursor:pointer;" /><span>EVM Specialist</span></label>
+              <label class="ip-role" for="mf-cat-4-project-reporting-engineer" style="display:flex;align-items:center;gap:12px;padding:9px 0;font-size:16px;color:#1a2433;cursor:pointer;"><input type="checkbox" id="mf-cat-4-project-reporting-engineer" name="roles" value="Project Reporting Engineer" data-cat="Project Controls" data-slug="project-controls--project-reporting-engineer" style="width:20px;height:20px;margin:0;accent-color:#1d4ed8;flex:none;cursor:pointer;" /><span>Project Reporting Engineer</span></label>
+            </div>
+          </details>
+          <details class="ip-cat" data-cat-index="5" style="border:1.5px solid #cfd6df;border-radius:18px;background:#fff;overflow:hidden;">
+            <summary style="list-style:none;display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;font-size:16px;font-weight:600;color:#1a2433;user-select:none;"><span style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#e8f0fe;color:#2563eb;font-size:13px;font-weight:700;">5</span><span style="flex:1;min-width:0;">Procurement</span><span class="ip-cat-count" aria-live="polite" hidden style="flex:none;min-width:24px;padding:2px 9px;border-radius:999px;background:#1d4ed8;color:#fff;font-size:12px;font-weight:700;text-align:center;">0</span><svg class="ip-caret" style="flex:none;color:#6b7280;transition:transform .2s;" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
+            <div class="ip-cat-body" style="padding:2px 18px 12px;border-top:1px solid #eef1f5;" role="group" aria-label="Procurement roles">
+              <label class="ip-role" for="mf-cat-5-procurement-control-engineer" style="display:flex;align-items:center;gap:12px;padding:9px 0;font-size:16px;color:#1a2433;cursor:pointer;"><input type="checkbox" id="mf-cat-5-procurement-control-engineer" name="roles" value="Procurement Control Engineer" data-cat="Procurement" data-slug="procurement--procurement-control-engineer" style="width:20px;height:20px;margin:0;accent-color:#1d4ed8;flex:none;cursor:pointer;" /><span>Procurement Control Engineer</span></label>
+              <label class="ip-role" for="mf-cat-5-procurement-engineer" style="display:flex;align-items:center;gap:12px;padding:9px 0;font-size:16px;color:#1a2433;cursor:pointer;"><input type="checkbox" id="mf-cat-5-procurement-engineer" name="roles" value="Procurement Engineer" data-cat="Procurement" data-slug="procurement--procurement-engineer" style="width:20px;height:20px;margin:0;accent-color:#1d4ed8;flex:none;cursor:pointer;" /><span>Procurement Engineer</span></label>
+              <label class="ip-role" for="mf-cat-5-material-control-engineer" style="display:flex;align-items:center;gap:12px;padding:9px 0;font-size:16px;color:#1a2433;cursor:pointer;"><input type="checkbox" id="mf-cat-5-material-control-engineer" name="roles" value="Material Control Engineer" data-cat="Procurement" data-slug="procurement--material-control-engineer" style="width:20px;height:20px;margin:0;accent-color:#1d4ed8;flex:none;cursor:pointer;" /><span>Material Control Engineer</span></label>
+              <label class="ip-role" for="mf-cat-5-expediting-engineer" style="display:flex;align-items:center;gap:12px;padding:9px 0;font-size:16px;color:#1a2433;cursor:pointer;"><input type="checkbox" id="mf-cat-5-expediting-engineer" name="roles" value="Expediting Engineer" data-cat="Procurement" data-slug="procurement--expediting-engineer" style="width:20px;height:20px;margin:0;accent-color:#1d4ed8;flex:none;cursor:pointer;" /><span>Expediting Engineer</span></label>
+            </div>
+          </details>
+          <details class="ip-cat" data-cat-index="6" style="border:1.5px solid #cfd6df;border-radius:18px;background:#fff;overflow:hidden;">
+            <summary style="list-style:none;display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;font-size:16px;font-weight:600;color:#1a2433;user-select:none;"><span style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#e8f0fe;color:#2563eb;font-size:13px;font-weight:700;">6</span><span style="flex:1;min-width:0;">Risk Management</span><span class="ip-cat-count" aria-live="polite" hidden style="flex:none;min-width:24px;padding:2px 9px;border-radius:999px;background:#1d4ed8;color:#fff;font-size:12px;font-weight:700;text-align:center;">0</span><svg class="ip-caret" style="flex:none;color:#6b7280;transition:transform .2s;" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
+            <div class="ip-cat-body" style="padding:2px 18px 12px;border-top:1px solid #eef1f5;" role="group" aria-label="Risk Management roles">
+              <label class="ip-role" for="mf-cat-6-risk-management-specialist" style="display:flex;align-items:center;gap:12px;padding:9px 0;font-size:16px;color:#1a2433;cursor:pointer;"><input type="checkbox" id="mf-cat-6-risk-management-specialist" name="roles" value="Risk Management Specialist" data-cat="Risk Management" data-slug="risk-management--risk-management-specialist" style="width:20px;height:20px;margin:0;accent-color:#1d4ed8;flex:none;cursor:pointer;" /><span>Risk Management Specialist</span></label>
+              <label class="ip-role" for="mf-cat-6-risk-analyst" style="display:flex;align-items:center;gap:12px;padding:9px 0;font-size:16px;color:#1a2433;cursor:pointer;"><input type="checkbox" id="mf-cat-6-risk-analyst" name="roles" value="Risk Analyst" data-cat="Risk Management" data-slug="risk-management--risk-analyst" style="width:20px;height:20px;margin:0;accent-color:#1d4ed8;flex:none;cursor:pointer;" /><span>Risk Analyst</span></label>
+            </div>
+          </details>
+          <details class="ip-cat" data-cat-index="7" style="border:1.5px solid #cfd6df;border-radius:18px;background:#fff;overflow:hidden;">
+            <summary style="list-style:none;display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;font-size:16px;font-weight:600;color:#1a2433;user-select:none;"><span style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#e8f0fe;color:#2563eb;font-size:13px;font-weight:700;">7</span><span style="flex:1;min-width:0;">Document Control</span><span class="ip-cat-count" aria-live="polite" hidden style="flex:none;min-width:24px;padding:2px 9px;border-radius:999px;background:#1d4ed8;color:#fff;font-size:12px;font-weight:700;text-align:center;">0</span><svg class="ip-caret" style="flex:none;color:#6b7280;transition:transform .2s;" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
+            <div class="ip-cat-body" style="padding:2px 18px 12px;border-top:1px solid #eef1f5;" role="group" aria-label="Document Control roles">
+              <label class="ip-role" for="mf-cat-7-document-control-engineer" style="display:flex;align-items:center;gap:12px;padding:9px 0;font-size:16px;color:#1a2433;cursor:pointer;"><input type="checkbox" id="mf-cat-7-document-control-engineer" name="roles" value="Document Control Engineer" data-cat="Document Control" data-slug="document-control--document-control-engineer" style="width:20px;height:20px;margin:0;accent-color:#1d4ed8;flex:none;cursor:pointer;" /><span>Document Control Engineer</span></label>
+              <label class="ip-role" for="mf-cat-7-document-controller" style="display:flex;align-items:center;gap:12px;padding:9px 0;font-size:16px;color:#1a2433;cursor:pointer;"><input type="checkbox" id="mf-cat-7-document-controller" name="roles" value="Document Controller" data-cat="Document Control" data-slug="document-control--document-controller" style="width:20px;height:20px;margin:0;accent-color:#1d4ed8;flex:none;cursor:pointer;" /><span>Document Controller</span></label>
+            </div>
+          </details>
+          <details class="ip-cat" data-cat-index="8" style="border:1.5px solid #cfd6df;border-radius:18px;background:#fff;overflow:hidden;">
+            <summary style="list-style:none;display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;font-size:16px;font-weight:600;color:#1a2433;user-select:none;"><span style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#e8f0fe;color:#2563eb;font-size:13px;font-weight:700;">8</span><span style="flex:1;min-width:0;">Project Governance &amp; Coordination</span><span class="ip-cat-count" aria-live="polite" hidden style="flex:none;min-width:24px;padding:2px 9px;border-radius:999px;background:#1d4ed8;color:#fff;font-size:12px;font-weight:700;text-align:center;">0</span><svg class="ip-caret" style="flex:none;color:#6b7280;transition:transform .2s;" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
+            <div class="ip-cat-body" style="padding:2px 18px 12px;border-top:1px solid #eef1f5;" role="group" aria-label="Project Governance &amp; Coordination roles">
+              <label class="ip-role" for="mf-cat-8-client-spoc" style="display:flex;align-items:center;gap:12px;padding:9px 0;font-size:16px;color:#1a2433;cursor:pointer;"><input type="checkbox" id="mf-cat-8-client-spoc" name="roles" value="Client SPOC" data-cat="Project Governance &amp; Coordination" data-slug="project-governance-coordination--client-spoc" style="width:20px;height:20px;margin:0;accent-color:#1d4ed8;flex:none;cursor:pointer;" /><span>Client SPOC</span></label>
+              <label class="ip-role" for="mf-cat-8-communication-management-specialist" style="display:flex;align-items:center;gap:12px;padding:9px 0;font-size:16px;color:#1a2433;cursor:pointer;"><input type="checkbox" id="mf-cat-8-communication-management-specialist" name="roles" value="Communication Management Specialist" data-cat="Project Governance &amp; Coordination" data-slug="project-governance-coordination--communication-management-specialist" style="width:20px;height:20px;margin:0;accent-color:#1d4ed8;flex:none;cursor:pointer;" /><span>Communication Management Specialist</span></label>
+              <label class="ip-role" for="mf-cat-8-governance-opa-specialist" style="display:flex;align-items:center;gap:12px;padding:9px 0;font-size:16px;color:#1a2433;cursor:pointer;"><input type="checkbox" id="mf-cat-8-governance-opa-specialist" name="roles" value="Governance / OPA Specialist" data-cat="Project Governance &amp; Coordination" data-slug="project-governance-coordination--governance-opa-specialist" style="width:20px;height:20px;margin:0;accent-color:#1d4ed8;flex:none;cursor:pointer;" /><span>Governance / OPA Specialist</span></label>
+            </div>
+          </details>
+          <details class="ip-cat" data-cat-index="9" style="border:1.5px solid #cfd6df;border-radius:18px;background:#fff;overflow:hidden;">
+            <summary style="list-style:none;display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;font-size:16px;font-weight:600;color:#1a2433;user-select:none;"><span style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#e8f0fe;color:#2563eb;font-size:13px;font-weight:700;">9</span><span style="flex:1;min-width:0;">Engineering &amp; Technical Support</span><span class="ip-cat-count" aria-live="polite" hidden style="flex:none;min-width:24px;padding:2px 9px;border-radius:999px;background:#1d4ed8;color:#fff;font-size:12px;font-weight:700;text-align:center;">0</span><svg class="ip-caret" style="flex:none;color:#6b7280;transition:transform .2s;" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
+            <div class="ip-cat-body" style="padding:2px 18px 12px;border-top:1px solid #eef1f5;" role="group" aria-label="Engineering &amp; Technical Support roles">
+              <label class="ip-role" for="mf-cat-9-civil-engineer" style="display:flex;align-items:center;gap:12px;padding:9px 0;font-size:16px;color:#1a2433;cursor:pointer;"><input type="checkbox" id="mf-cat-9-civil-engineer" name="roles" value="Civil Engineer" data-cat="Engineering &amp; Technical Support" data-slug="engineering-technical-support--civil-engineer" style="width:20px;height:20px;margin:0;accent-color:#1d4ed8;flex:none;cursor:pointer;" /><span>Civil Engineer</span></label>
+              <label class="ip-role" for="mf-cat-9-structural-engineer" style="display:flex;align-items:center;gap:12px;padding:9px 0;font-size:16px;color:#1a2433;cursor:pointer;"><input type="checkbox" id="mf-cat-9-structural-engineer" name="roles" value="Structural Engineer" data-cat="Engineering &amp; Technical Support" data-slug="engineering-technical-support--structural-engineer" style="width:20px;height:20px;margin:0;accent-color:#1d4ed8;flex:none;cursor:pointer;" /><span>Structural Engineer</span></label>
+              <label class="ip-role" for="mf-cat-9-mep-engineer" style="display:flex;align-items:center;gap:12px;padding:9px 0;font-size:16px;color:#1a2433;cursor:pointer;"><input type="checkbox" id="mf-cat-9-mep-engineer" name="roles" value="MEP Engineer" data-cat="Engineering &amp; Technical Support" data-slug="engineering-technical-support--mep-engineer" style="width:20px;height:20px;margin:0;accent-color:#1d4ed8;flex:none;cursor:pointer;" /><span>MEP Engineer</span></label>
+              <label class="ip-role" for="mf-cat-9-architectural-engineer" style="display:flex;align-items:center;gap:12px;padding:9px 0;font-size:16px;color:#1a2433;cursor:pointer;"><input type="checkbox" id="mf-cat-9-architectural-engineer" name="roles" value="Architectural Engineer" data-cat="Engineering &amp; Technical Support" data-slug="engineering-technical-support--architectural-engineer" style="width:20px;height:20px;margin:0;accent-color:#1d4ed8;flex:none;cursor:pointer;" /><span>Architectural Engineer</span></label>
+              <label class="ip-role" for="mf-cat-9-bim-coordinator" style="display:flex;align-items:center;gap:12px;padding:9px 0;font-size:16px;color:#1a2433;cursor:pointer;"><input type="checkbox" id="mf-cat-9-bim-coordinator" name="roles" value="BIM Coordinator" data-cat="Engineering &amp; Technical Support" data-slug="engineering-technical-support--bim-coordinator" style="width:20px;height:20px;margin:0;accent-color:#1d4ed8;flex:none;cursor:pointer;" /><span>BIM Coordinator</span></label>
+              <label class="ip-role" for="mf-cat-9-bim-engineer" style="display:flex;align-items:center;gap:12px;padding:9px 0;font-size:16px;color:#1a2433;cursor:pointer;"><input type="checkbox" id="mf-cat-9-bim-engineer" name="roles" value="BIM Engineer" data-cat="Engineering &amp; Technical Support" data-slug="engineering-technical-support--bim-engineer" style="width:20px;height:20px;margin:0;accent-color:#1d4ed8;flex:none;cursor:pointer;" /><span>BIM Engineer</span></label>
+              <label class="ip-role" for="mf-cat-9-draftsman" style="display:flex;align-items:center;gap:12px;padding:9px 0;font-size:16px;color:#1a2433;cursor:pointer;"><input type="checkbox" id="mf-cat-9-draftsman" name="roles" value="Draftsman" data-cat="Engineering &amp; Technical Support" data-slug="engineering-technical-support--draftsman" style="width:20px;height:20px;margin:0;accent-color:#1d4ed8;flex:none;cursor:pointer;" /><span>Draftsman</span></label>
+            </div>
+          </details>
+        </div>
+        <p id="mf-roles-error" role="alert" hidden style="margin:8px 0 0;font-size:13px;color:#c0392b;">Please select at least one role.</p>
+
+        <input type="hidden" id="mf-resource-summary" name="resource_summary" value="" />
+        <input type="hidden" id="mf-total-resources" name="total_resources" value="0" />
+
+        <div class="ip-res" id="mf-res" style="margin:24px 0 20px;">
+          <div class="ip-res-head" style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 10px;">
+            <h3 style="margin:0;font-size:17px;font-weight:700;color:#14305c;">Resource details</h3>
+            <span class="ip-res-total" id="mf-res-total" aria-live="polite" style="font-size:13px;font-weight:600;color:#6b7280;">No roles selected</span>
+          </div>
+          <p class="ip-res-empty" id="mf-res-empty" style="margin:0;padding:16px 18px;border:1.5px dashed #cfd6df;border-radius:16px;font-size:14px;line-height:1.5;color:#6b7280;background:#f8fafc;">Roles you select above will appear here so you can set quantity, experience level, working hours and time zone for each.</p>
+          <div id="mf-res-list"></div>
+        </div>
+      </fieldset>
+      <hr style="border:0;border-top:1px solid #e5e9f0;margin:24px 0;" />
+
+      <!-- 4. Execution Timeline -->
+      <fieldset style="border:0;margin:0;padding:0;min-width:0;">
+        <legend style="padding:0;margin:0 0 6px;font-size:20px;font-weight:700;color:#1a2433;">4. Execution Timeline</legend>
+        <div style="margin:0 0 20px;">
+          <label for="mf-date" style="display:block;margin:0 0 8px;font-size:15px;font-weight:600;color:#4a5568;">Target Resource Deployment Date *</label>
+          <input type="date" id="mf-date" name="deployment_date" placeholder="Select target deployment date" required style="width:100%;box-sizing:border-box;padding:16px 22px;border:1.5px solid #cfd6df;border-radius:999px;background:#fff;font-family:inherit;font-size:16px;line-height:1.3;color:#1a2433;outline:none;" />
+        </div>
+        <div style="margin:0 0 20px;">
+          <span id="mf-duration-label" style="display:block;margin:0 0 8px;font-size:15px;font-weight:600;color:#4a5568;">Estimated Duration of Manpower Engagement *</span>
+          <div role="radiogroup" aria-labelledby="mf-duration-label">
+            <label style="display:flex;align-items:center;gap:12px;padding:8px 0;font-size:16px;color:#1a2433;cursor:pointer;"><input type="radio" name="duration" value="Less than 6 Months" required style="width:20px;height:20px;margin:0;accent-color:#1d4ed8;flex:none;cursor:pointer;" />Less than 6 Months</label>
+            <label style="display:flex;align-items:center;gap:12px;padding:8px 0;font-size:16px;color:#1a2433;cursor:pointer;"><input type="radio" name="duration" value="6 to 12 Months" style="width:20px;height:20px;margin:0;accent-color:#1d4ed8;flex:none;cursor:pointer;" />6 to 12 Months</label>
+            <label style="display:flex;align-items:center;gap:12px;padding:8px 0;font-size:16px;color:#1a2433;cursor:pointer;"><input type="radio" name="duration" value="12 to 24 Months" style="width:20px;height:20px;margin:0;accent-color:#1d4ed8;flex:none;cursor:pointer;" />12 to 24 Months</label>
+            <label style="display:flex;align-items:center;gap:12px;padding:8px 0;font-size:16px;color:#1a2433;cursor:pointer;"><input type="radio" name="duration" value="Multi-Year Pipeline Contract" style="width:20px;height:20px;margin:0;accent-color:#1d4ed8;flex:none;cursor:pointer;" />Multi-Year Pipeline Contract</label>
+          </div>
+        </div>
+        <div style="margin:0 0 20px;">
+          <label for="mf-message" style="display:block;margin:0 0 8px;font-size:15px;font-weight:600;color:#4a5568;">Additional Project Requirements (Optional)</label>
+          <textarea id="mf-message" name="message" rows="4" placeholder="Describe any additional requirements..." style="width:100%;box-sizing:border-box;padding:14px 18px;border:1.5px solid #cfd6df;border-radius:16px;background:#fff;font-family:inherit;font-size:16px;color:#1a2433;resize:vertical;outline:none;"></textarea>
+        </div>
+      </fieldset>
+
+      <div class="actions" style="margin-top:8px;">
+        <button class="button primary" type="submit" style="display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border:0;border-radius:999px;background:#1d4ed8;color:#fff;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer;">Send Message<span aria-hidden="true">↗</span></button>
+      </div>
+      <p class="form-status" role="status" aria-live="polite" style="margin:14px 0 0;font-size:15px;font-weight:600;color:#14305c;"></p>
+      <p class="form-note" style="margin:10px 0 0;font-size:13px;color:#6b7280;">Thank you for submitting your resource requirements! Our team will review your project details and contact you regarding the next steps.</p>
+    </form>
+  </div>
+</div>
+
+
+<script>
+(function () {
+  var overlay = document.getElementById('discuss-modal');
+  var form = document.getElementById('modal-contact-form');
+  if (!overlay || !form || form.dataset.ipInit) return;
+  form.dataset.ipInit = '1';
+
+  // Show/hide the overlay following aria-hidden (inline styles override the old CSS classes)
+  function syncOverlay() {
+    overlay.style.display = overlay.getAttribute('aria-hidden') === 'false' ? 'flex' : 'none';
+  }
+  new MutationObserver(syncOverlay).observe(overlay, { attributes: true, attributeFilter: ['aria-hidden'] });
+  syncOverlay();
+
+  var EXPERIENCE = ['Junior', 'Intermediate', 'Senior', 'Lead'];
+  var tzSource = document.getElementById('mf-timezone');
+  var list = document.getElementById('mf-res-list');
+  var empty = document.getElementById('mf-res-empty');
+  var totalEl = document.getElementById('mf-res-total');
+  var rolesError = document.getElementById('mf-roles-error');
+  var sectorError = document.getElementById('mf-sector-error');
+  var roleBoxes = Array.prototype.slice.call(form.querySelectorAll('input[name="roles"]'));
+  var cards = {}; // slug -> card element (keeps typed values while other roles change)
+
+  var CSS = {
+    card: 'margin:0 0 12px;padding:16px 18px 6px;border:1.5px solid #dbe3ee;border-radius:18px;background:#f8fafc;',
+    head: 'display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:0 0 12px;',
+    title: 'margin:0;font-size:16px;font-weight:700;color:#14305c;line-height:1.3;',
+    cat: 'display:block;margin-top:2px;font-size:12px;font-weight:600;letter-spacing:.03em;color:#6b7280;',
+    remove: 'flex:none;width:30px;height:30px;padding:0;display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:#e8edf4;color:#1a2433;cursor:pointer;',
+    grid: 'display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px;',
+    field: 'margin:0 0 14px;min-width:0;',
+    label: 'display:block;margin:0 0 6px;font-size:13px;font-weight:600;color:#4a5568;',
+    input: 'width:100%;box-sizing:border-box;padding:11px 16px;border:1.5px solid #cfd6df;border-radius:999px;background:#fff;font-family:inherit;font-size:15px;line-height:1.3;color:#1a2433;outline:none;'
+  };
+
+  function el(tag, attrs, children) {
+    var n = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      if (k === 'text') n.textContent = attrs[k];
+      else n.setAttribute(k, attrs[k]);
+    });
+    (children || []).forEach(function (c) { n.appendChild(c); });
+    return n;
+  }
+
+  function field(id, label, control) {
+    control.setAttribute('style', CSS.input);
+    control.addEventListener('focus', function () { control.style.borderColor = '#1d4ed8'; control.style.boxShadow = '0 0 0 3px rgba(29,78,216,.15)'; });
+    control.addEventListener('blur', function () { control.style.borderColor = '#cfd6df'; control.style.boxShadow = 'none'; });
+    return el('div', { 'class': 'ip-field', style: CSS.field }, [el('label', { 'for': id, style: CSS.label, text: label }), control]);
+  }
+
+  function tzOptions(select) {
+    select.appendChild(el('option', { value: 'Same as project time zone', text: 'Same as project time zone' }));
+    if (tzSource) {
+      Array.prototype.forEach.call(tzSource.options, function (o) {
+        if (!o.value) return;
+        select.appendChild(el('option', { value: o.value, text: o.textContent }));
+      });
+    }
+  }
+
+  function buildCard(box) {
+    var s = box.dataset.slug;
+    var p = 'res[' + s + ']';
+    var id = 'mf-res-' + s;
+
+    var qty = el('input', { type: 'number', id: id + '-qty', name: p + '[quantity]', min: '1', max: '99', step: '1', value: '1', required: '', inputmode: 'numeric' });
+    var exp = el('select', { id: id + '-exp', name: p + '[experience]', required: '' }, [el('option', { value: '', text: 'Select level', disabled: '', selected: '' })]);
+    EXPERIENCE.forEach(function (x) { exp.appendChild(el('option', { value: x, text: x })); });
+    var hrs = el('input', { type: 'number', id: id + '-hrs', name: p + '[hours_per_day]', min: '1', max: '24', step: '0.5', placeholder: 'e.g. 8', required: '', inputmode: 'decimal' });
+    var tz = el('select', { id: id + '-tz', name: p + '[time_zone]', required: '' });
+    tzOptions(tz);
+
+    var remove = el('button', { type: 'button', 'class': 'ip-card-remove', style: CSS.remove, 'aria-label': 'Remove ' + box.value }, []);
+    remove.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+    remove.addEventListener('mouseenter', function () { remove.style.background = '#dbe3ee'; });
+    remove.addEventListener('mouseleave', function () { remove.style.background = '#e8edf4'; });
+    remove.addEventListener('click', function () { box.checked = false; sync(); box.focus(); });
+
+    var title = el('p', { 'class': 'ip-card-title', style: CSS.title }, [document.createTextNode(box.value), el('span', { style: CSS.cat, text: box.dataset.cat })]);
+    var head = el('div', { 'class': 'ip-card-head', style: CSS.head }, [title, remove]);
+    var grid = el('div', { 'class': 'ip-grid', style: CSS.grid }, [
+      field(id + '-qty', 'Number of resources *', qty),
+      field(id + '-exp', 'Experience level *', exp),
+      field(id + '-hrs', 'Working hours per day *', hrs),
+      field(id + '-tz', 'Preferred time zone *', tz)
+    ]);
+    var card = el('div', { 'class': 'ip-card', style: CSS.card, 'data-slug': s }, [head, grid]);
+    card._qty = qty;
+    return card;
+  }
+
+  // Plain-text summary of the selected roles, written to hidden fields so that any generic
+  // form serialisation (email / CRM / mailto) carries the full resource table.
+  var summaryEl = document.getElementById('mf-resource-summary');
+  var totalField = document.getElementById('mf-total-resources');
+  function updateSummary() {
+    var lines = [], total = 0, n = 0;
+    roleBoxes.forEach(function (b) {
+      if (!b.checked) return;
+      var p = 'res[' + b.dataset.slug + ']';
+      var q = form.elements[p + '[quantity]'], x = form.elements[p + '[experience]'],
+          h = form.elements[p + '[hours_per_day]'], t = form.elements[p + '[time_zone]'];
+      if (!q) return;
+      n++;
+      total += parseInt(q.value, 10) || 0;
+      lines.push(n + '. ' + b.value + ' [' + b.dataset.cat + '] - Qty: ' + (q.value || '-') +
+        ' | Experience: ' + (x.value || '-') + ' | Hours/day: ' + (h.value || '-') +
+        ' | Time zone: ' + (t.value || '-'));
+    });
+    if (summaryEl) summaryEl.value = lines.join('\n');
+    if (totalField) totalField.value = String(total);
+  }
+
+  function sync() {
+    // category badges
+    Array.prototype.forEach.call(form.querySelectorAll('.ip-cat'), function (d) {
+      var n = d.querySelectorAll('input[name="roles"]:checked').length;
+      var badge = d.querySelector('.ip-cat-count');
+      badge.textContent = n;
+      badge.hidden = n === 0;
+    });
+
+    var selected = 0, headcount = 0;
+    roleBoxes.forEach(function (box) {
+      var s = box.dataset.slug;
+      if (box.checked) {
+        if (!cards[s]) cards[s] = buildCard(box);
+        list.appendChild(cards[s]); // re-appending keeps category order
+        selected++;
+        headcount += parseInt(cards[s]._qty.value, 10) || 0;
+      } else if (cards[s]) {
+        if (cards[s].parentNode) cards[s].parentNode.removeChild(cards[s]);
+        delete cards[s];
+      }
+    });
+
+    empty.style.display = selected > 0 ? 'none' : 'block';
+    totalEl.textContent = selected
+      ? selected + (selected === 1 ? ' role' : ' roles') + ' · ' + headcount + (headcount === 1 ? ' resource' : ' resources')
+      : 'No roles selected';
+    if (selected) rolesError.hidden = true;
+    updateSummary();
+  }
+
+  Array.prototype.forEach.call(form.querySelectorAll('.ip-cat'), function (d) {
+    d.addEventListener('toggle', function () {
+      d.querySelector('.ip-caret').style.transform = d.open ? 'rotate(180deg)' : 'none';
+      d.style.borderColor = d.open ? '#93b4f5' : '#cfd6df';
+      d.style.boxShadow = d.open ? '0 2px 10px rgba(29,78,216,.08)' : 'none';
+    });
+  });
+  roleBoxes.forEach(function (b) { b.addEventListener('change', sync); });
+  list.addEventListener('input', function (e) { if (e.target.type === 'number' && /-qty$/.test(e.target.id)) sync(); });
+
+  form.addEventListener('change', function () {
+    if (form.querySelector('input[name="sectors"]:checked')) sectorError.hidden = true;
+  });
+
+  form.addEventListener('input', updateSummary);
+  form.addEventListener('change', updateSummary);
+
+  // Native validation blocks 'submit' before it fires, so surface the group errors on click too.
+  form.querySelector('button[type="submit"]').addEventListener('click', function () {
+    sectorError.hidden = !!form.querySelector('input[name="sectors"]:checked');
+    rolesError.hidden = roleBoxes.some(function (b) { return b.checked; });
+  });
+
+  // Require at least one sector and one role (capture phase: runs before the site's own submit handler)
+  form.addEventListener('submit', function (e) {
+    updateSummary();
+    var sectorOk = form.querySelectorAll('input[name=sectors]:checked').length > 0;
+    var rolesOk = roleBoxes.some(function (b) { return b.checked; });
+    sectorError.hidden = sectorOk;
+    rolesError.hidden = rolesOk;
+    if (!sectorOk || !rolesOk) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      var target = !sectorOk ? document.getElementById('mf-sector-label') : document.getElementById('mf-roles');
+      target.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }
+  }, true);
+})();
+</script>
+
+    <main id="main" class="hm">
+
+<!-- ===== INDUS PMO: Deliverables (paste inside <main id="main"> in index.html) ===== -->
+<div id="dlv">
+<section class="stage" aria-label="Deliverables">
+<div class="scene" aria-hidden="true">
+<svg viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice">
+<g fill="#fff" opacity=".2"><path d="M1290 130q10-34 48-30 20-38 66-22 40-14 56 22 40 0 42 30z"/><path d="M700 70q8-26 38-22 18-28 52-16 32-8 42 18 30 0 32 20z"/></g>
+<g transform="translate(0 213) scale(1 .59)"><path fill="#5c9bff" d="M0 520V330h70v-60h80v90h60V230h90v130h50v-80h110v60h60V190h84v150h70v-70h96v90h60V240h80v110h60v-70h90v60h70V210h86v140h70v-60h90v230z"/>
+<path fill="#3f84fb" d="M0 520V410h110v-50h80v70h90v-110h96v120h70v-50h120v60h90v-130h90v120h80v-40h110v60h90v-100h100v90h110v-50h104v130z"/>
+<g fill="#86b6ff"><path d="M305 250h8v90h-8zm22 0h8v90h-8zm22 0h8v90h-8zM626 215h8v110h-8zm22 0h8v110h-8z"/></g></g>
+</svg>
+<div class="river"><i style="left:6%;top:14px;width:150px"></i><i style="left:30%;top:30px;width:220px"></i><i style="left:58%;top:16px;width:120px"></i><i style="left:78%;top:34px;width:180px"></i></div>
+</div>
+<div class="w grid">
+<div class="dl-hero">
+<h1>Your whole project, floor by floor</h1>
+<p>13 floors are the 13 menus in your dashboard. 8 windows are the 8 cards inside each one. Pick a floor and go in.</p>
+<button class="btn" id="dlv-enter">Start at Scope</button>
+</div>
+<div class="tb"><div class="tw">
+<div class="crane" aria-hidden="true"><div class="jib"></div><div class="mast"></div><div class="cab"></div><div class="cw"></div><div class="trol"><u></u></div></div>
+<a class="roof" href="#dlv-dashboard">Project dashboard</a>
+<div class="bld" id="dlv-bld" role="group" aria-label="Choose a floor"></div>
+</div></div>
+<div class="pw" id="dlv-inside"><div class="pn">
+<div class="tp"><span id="dlv-no"></span><div><button id="dlv-dn" aria-label="One floor down"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button><button id="dlv-up" aria-label="One floor up"><svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div></div>
+<h2 id="dlv-hd"></h2><p id="dlv-ln"></p><div class="win" id="dlv-win"></div><div class="say" aria-live="polite"><b id="dlv-cn"></b><span id="dlv-cd"></span></div>
+</div></div>
+</div>
+</section>
+
+<section class="dash" id="dlv-dashboard"><div class="w">
+<h2>Every floor reports to one dashboard</h2><p>Progress, cost, cash and alerts on a single screen. Sample project shown.</p>
+<div class="mon"><div class="scr"><img src="assets/deliverables/dashboard.jpg" alt="Indus PMO Project Controls Dashboard with sample project figures" width="1478" height="1010"></div>
+<img class="ft" style="left:-100px;bottom:70px" src="assets/deliverables/cash.png" alt="Cash and receivables"><img class="ft" style="right:-100px;top:190px" src="assets/deliverables/alerts.png" alt="Key alerts"></div>
+</div></section>
+
+<section class="day"><div class="w">
+<h2>You get the report daily</h2>
+<div class="tri">
+<figure><div class="ob"><div class="ph"><b>Daily entry</b><div>Activity<strong>Slab concrete</strong></div><div>WBS code<strong>4.2.3</strong></div><div>Done today<strong>42 m³</strong></div><em>Submit</em></div></div><figcaption><b>Your site team enters</b>The day’s work, against its WBS code.</figcaption></figure>
+<figure><div class="ob"><div class="dl-tag">WBS code<b>4.2.3</b>Same code on every floor</div></div><figcaption><b>Indus PMO controls</b>Quantity, schedule, cost, quality and bill stay linked.</figcaption></figure>
+<figure><div class="ob"><div class="rp"><b>Daily report</b>Overall progress<strong>59.99%</strong>Actual<div><i style="width:59.99%"></i></div>Planned 66.25%<div><i style="width:66.25%;background:var(--ink)"></i></div></div></div><figcaption><b>You decide</b>Know where the project stands, every day.</figcaption></figure>
+<!-- </div><small style="margin-top:28px;color:var(--ink)">Sample figures.</small> -->
+</div></section>
+</div>
+<!-- ===== /Deliverables ===== -->
+
+<section class="rd-band" id="demo-cta" aria-labelledby="rd-title"><div class="rd-w"><h2 id="rd-title">See it on your own project</h2><p>A short call. We walk you through the dashboard.</p><a class="rd-btn" href="#demo">Demo Request</a><a class="rd-mail" href="mailto:projects@induspmo.com?subject=Demo%20request">projects@induspmo.com</a></div>
+<svg viewBox="0 0 1440 330" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><path fill="#5c9bff" d="M0 330V250h120v-40h90v50h110v-70h90v80h120v-40h100v60h120v-90h90v130z"/><path fill="#fff" d="M960 290V170l70-30v150zM1060 290V100l80-34v224zM1170 290V30l90-30v290z"/><path fill="#c3d9ff" d="M1030 290V140l14 6v144zM1140 290V66l16 7v217zM1260 290V0l18 8v282z"/><path fill="#06309a" d="M0 290q180-26 360 0t360 0 360 0 360 0v40H0z"/><path fill="none" stroke="#6ea8ff" stroke-width="4" stroke-linecap="round" d="M900 306q110-16 220 0t220 0"/></svg>
+</section>
+
+    </main>
+
+
+    <div id="demo" style="display:block;position:relative;z-index:2"></div>
+<footer class="np-ft">
+<div class="w fg">
+<div class="fb"><a class="flogo" href="index.html"><img src="images/logo.png" alt="Indus PMO home" width="102" height="101"></a><p>Tailored project dashboards for construction teams worldwide. One daily entry. Three dashboards.</p>
+<div class="soc"><a href="https://www.linkedin.com/company/indus-pmo/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/induspmo" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/induspmo" target="_blank" rel="noopener">Facebook</a></div></div>
+<div><h3>Platform</h3><ul><li><a href="Capabilities.html">How It Works</a></li><li><a href="Deliverables.html">Deliverables</a></li><li><a href="Deliverables.html">Three Dashboards</a></li><li><a href="#demo">Request a Demo</a></li></ul></div>
+<div><h3>Why Indus PMO</h3><ul><li><a href="WhyINDUS.html">Founder Experience</a></li><li><a href="index.html#mission">Mission and Vision</a></li><li><a href="index.html#mission">Value-Driven Delivery</a></li><li><a href="WhyINDUS.html">Tailored for Every Project</a></li></ul></div>
+<div><h3>Contact</h3><ul><li><a href="mailto:projects@induspmo.com">projects@induspmo.com</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact Us</a></li><li>Remote team, serving projects worldwide, in any time zone</li></ul></div>
+</div>
+<div class="fbar"><div class="w"><span>© 2026 Indus Project Operations Private Limited</span><span>CIN U78300TN2026PTC200204</span><span>Registered Office: Madurai, India</span><a href="#top">Back to top ↑</a></div></div>
+</footer>
+<script src="js/np-demo.js"></script>
+
+    <script src="js/deliverables.js?v=20261224" defer></script>
+  </body>
+</html>

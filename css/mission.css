@@ -1,0 +1,47 @@
+/* INDUS PMO home page. Scoped to .mv */
+.mv{font-family:Archivo,system-ui,sans-serif;color:#0a1f4d;background:#fff;overflow-x:clip;text-align:center}
+.mv *{box-sizing:border-box}
+.mv h1,.mv h2,.mv p,.mv ul,.mv figure{margin:0;padding:0}
+.mv h1,.mv h2{font-family:inherit;font-stretch:118%;line-height:1.1}
+.mv .hero{background:#0b54ee;color:#fff;padding:56px 20px 0}
+.mv h1{font-size:clamp(36px,5.5vw,72px);max-width:14em;margin:0 auto 24px;color:#fff}
+.mv .btn{display:inline-block;background:#ffd400;color:#0a1f4d;padding:16px 30px;border-radius:6px;font-weight:700;text-decoration:none}
+.mv .hero svg{display:block;width:100%;max-width:1000px;margin:24px auto 0}
+.mv .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;max-width:1100px;margin:auto;padding:72px 20px}
+.mv .steps svg{width:100%;max-width:240px}
+.mv figcaption{font-size:18px;margin-top:14px}
+.mv figcaption b{display:block;font-size:23px}
+.mv .mvv{display:grid;grid-template-columns:1fr 1fr}
+.mv article{padding:64px 24px}
+.mv article h2{font-size:18px}
+.mv article p{font-size:clamp(28px,3.4vw,44px);font-weight:800;margin:14px auto 34px;max-width:12em}
+.mv .mission{background:#0a1f4d;color:#fff}
+.mv .mission h2{color:#ffd400}
+.mv .vision{background:#ffd400}
+.mv .vision svg{width:100%;max-width:400px}
+.mv ul{list-style:none;display:flex;justify-content:center;gap:24px}
+.mv li{flex:1;max-width:140px;font-weight:600}
+.mv li svg{display:block;width:72px;height:72px;margin:0 auto 12px;fill:none;stroke:#ffd400;stroke-width:3}
+.mv .trust{padding:32px 20px;font-size:20px;font-weight:700}
+.mv .rd-band h2{margin:0}
+.mv .rd-band p{margin:18px 0 28px;color:#fff}
+
+/* Animation. The home page script adds .in when a block scrolls into view */
+.mv .floor,.mv .bar{transform-box:fill-box;transform-origin:bottom}
+.mv .hook{animation:sway 4s ease-in-out infinite alternate}
+.mv .flow{stroke-dasharray:12 10;animation:flow 1s linear infinite}
+.mv .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 1.4s ease-in-out infinite alternate}
+.mv .beam{opacity:.6;transform-origin:80px 60px;animation:beam 3.5s ease-in-out infinite alternate}
+.mv .ring{stroke-dasharray:70 100}
+.mv .in .floor,.mv .in .bar{animation:rise .7s calc(var(--i)*.5s + .3s) both}
+.mv .in .ring{animation:ring 2s .5s both}
+.mv .in .draw{stroke-dasharray:1;animation:draw .8s calc(var(--i,0)*.6s + .3s) both}
+@keyframes rise{from{transform:scaleY(0)}}
+@keyframes ring{from{stroke-dasharray:0 100}}
+@keyframes draw{from{stroke-dashoffset:1}}
+@keyframes sway{from{transform:translateX(-12px)}to{transform:translateX(30px)}}
+@keyframes flow{to{stroke-dashoffset:-22}}
+@keyframes pulse{to{transform:scale(1.25)}}
+@keyframes beam{from{transform:rotate(-7deg)}to{transform:rotate(14deg)}}
+@media(max-width:800px){.mv .steps,.mv .mvv{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.mv *{animation:none!important}}
