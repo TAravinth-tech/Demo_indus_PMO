@@ -4,6 +4,42 @@
   const host = document.getElementById("demo");
   const root = host.attachShadow({ mode: "open" });
   root.innerHTML = `<link rel="stylesheet" href="css/np-site.css"><link rel="stylesheet" href="css/np-demo.css">
+<style>
+#bok{text-align:center}
+#bok[hidden]{display:none}
+.tick{width:56px;height:56px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:#e3f6ea;color:#0a7a3d;font-size:28px;font-weight:800}
+#okl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px 16px;margin:8px 0 0;padding-top:18px;border-top:1px solid #dbe4f3;text-align:left}
+#okl dt{font-weight:700}
+#okl dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}
+.rq{color:#b3261e}
+.gl{margin:0 0 8px;font-weight:700}
+.tabs{display:inline-flex;gap:4px;padding:4px;border-radius:10px;background:#eef2fa;margin-bottom:10px}
+.tabs button{border:0;border-radius:8px;padding:8px 14px;background:none;font:inherit;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:#fff;font-weight:700}
+.gr{display:flex;gap:8px;margin-bottom:8px}
+.gr input,#glist{flex:1;min-width:0;width:100%;box-sizing:border-box;border:1px solid #c5d0e6;border-radius:10px;padding:12px 14px;font:inherit}
+.rm,.add{border:1px solid #c5d0e6;border-radius:10px;background:#fff;padding:8px 14px;font:inherit;cursor:pointer}
+.add{border:0;padding:6px 0;font-weight:700}
+.end{display:flex;justify-content:flex-end;align-items:center;gap:20px;margin-top:16px}
+#one[hidden],#glist[hidden],.add[hidden]{display:none}
+/* Compact form */
+.cal:has(>#bf:not([hidden])){max-width:490px;margin-inline:auto}
+#bf{padding:20px 24px;gap:12px;font-size:14px}
+#bf>*{margin:0}
+#bf label{display:grid;gap:4px;margin:0}
+#bf input,#bf textarea,#glist{padding:8px 12px;min-height:0;font-size:14px;margin:0}
+#bf textarea{height:64px}
+#bf .pick{padding:8px 12px}
+#bf .pick b{font-size:15px}
+#bf .gl{margin:0 0 4px}
+#bf .tabs{margin-bottom:6px;padding:3px}
+#bf .tabs button{padding:5px 12px}
+#bf .gr{margin-bottom:6px}
+#bf .rm{padding:4px 12px}
+#bf #err:empty{display:none}
+#bf .end{margin:0}
+#bf .btn{padding:9px 18px;min-height:0;margin:0;font-size:14px}
+</style>
 <section class="demo"><div class="w">
 <h2>Talk to the founder</h2>
 <p class="lead">Thirty minutes with the founder. See the dashboard on a project like yours and decide if Indus PMO is the right fit.</p>
@@ -27,13 +63,27 @@
 <div class="sl"><div class="sh"><b id="sd"></b><div class="fmt" role="group" aria-label="Time format"><button type="button" id="f12" aria-pressed="true">12h</button><button type="button" id="f24" aria-pressed="false">24h</button></div></div><div class="ts" id="ts"></div></div>
 </div>
 <form class="bf" id="bf" hidden>
-<button type="button" class="bkb" id="back">‹ Change time</button>
 <p class="pick" id="pick"></p>
-<div class="fr"><label>Your name<input id="b-name" name="name" autocomplete="name" required></label><label>Company<input id="b-co" name="company" autocomplete="organization"></label></div>
-<div class="fr"><label>Email<input id="b-email" name="email" type="email" autocomplete="email" required></label><label>Phone, with country code<input id="b-phone" name="phone" type="tel" autocomplete="tel" placeholder="+44 20 7946 0000"></label></div>
-<label>About your project<textarea id="b-msg" name="message" rows="3" placeholder="Type of project, location, stage"></textarea></label>
-<button class="btn" type="submit">Request this time</button>
+<label><span>Your name <span class="rq" aria-hidden="true">*</span></span><input id="b-name" name="name" autocomplete="name" required></label>
+<label><span>Email address <span class="rq" aria-hidden="true">*</span></span><input id="b-email" name="email" type="email" autocomplete="email" required></label>
+<label>Additional notes<textarea id="b-msg" name="message" rows="3" placeholder="Please share anything that will help prepare for our meeting."></textarea></label>
+<div role="group" aria-labelledby="gl">
+<p class="gl" id="gl">Add guests</p>
+<div class="tabs"><button type="button" id="t1" aria-pressed="true">One at a time</button><button type="button" id="tl" aria-pressed="false">Add a list</button></div>
+<div id="one"></div>
+<button type="button" class="add" id="more">+ Add another</button>
+<textarea id="glist" rows="3" aria-label="Guest emails, separated by commas" placeholder="Paste emails, separated by commas or new lines" hidden></textarea>
+</div>
+<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px">
+<p id="err" role="alert" style="color:#b3261e;font-weight:700"></p>
+<div class="end"><button type="button" class="bkb" id="back">Back</button><button class="btn" type="submit" id="send">Confirm</button></div>
 </form>
+<div class="dn" id="bok" hidden>
+<div class="tick" aria-hidden="true">✓</div>
+<h3 id="okh" tabindex="-1">This meeting is scheduled</h3>
+<p>We sent a calendar invitation with the details to your email.</p>
+<dl id="okl"></dl>
+</div>
 <div class="dn" id="bdone" hidden>
 <h3>Almost done</h3>
 <p>Your email app should open with this request. Send it, and we’ll confirm the meeting by email. If it didn’t open, copy the details and email them to <b>projects@induspmo.com</b>.</p>
@@ -53,12 +103,16 @@
 /* ===== Demo booking calendar =====
    Change hours here: India time, Monday to Saturday, 10 am to 6 pm, 30-minute slots. */
 {
+  // Paste your Google Apps Script web app URL (it ends in /exec) between the quotes.
+  // While it is empty, a booking opens the visitor's email app, as before.
+  const BOOK_URL = "https://script.google.com/macros/s/AKfycbzMiJ_fxIr-1E7CsG4C1BbAE5dyFeFDHQm0wp0BA7Oq-p6hzWQ6oG3rFlwaM1c0LKw-Lw/exec";
   const HOME_OFFSET = 330, // India time is UTC+5:30, in minutes
     OPEN = [10, 18],
     DAYS = [1, 2, 3, 4, 5, 6],
     AHEAD = 28,
     LEAD = 12 * 36e5,
     STEP = 30,
+    MAX_GUESTS = 5,
     EMAIL = "projects@induspmo.com";
   const $ = (i) => root.getElementById(i);
   const TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || "your time zone";
@@ -74,8 +128,13 @@
     }
   }
   const key = (d) => d.getFullYear() + "-" + d.getMonth() + "-" + d.getDate();
-  const byDay = {};
-  slots.forEach((t) => (byDay[key(new Date(t))] ??= []).push(t));
+  let byDay = {},
+    loading = !!BOOK_URL;
+  const group = (list) => {
+    byDay = {};
+    list.forEach((t) => (byDay[key(new Date(t))] ??= []).push(t));
+  };
+  group(slots);
   let h12 = true,
     sel = new Date(slots[0]),
     view = new Date(sel.getFullYear(), sel.getMonth(), 1),
@@ -84,6 +143,46 @@
     today = new Date();
   const tm = (t) => new Date(t).toLocaleTimeString([], { hour: "numeric", minute: "2-digit", hour12: h12 });
   $("tzn").textContent = TZ.replace(/_/g, " ");
+
+  // Guests
+  let asList = false;
+  const rows = () => [...$("one").querySelectorAll("input")];
+  const limit = () => ($("more").hidden = asList || rows().length >= MAX_GUESTS);
+  const addGuest = () => {
+    const row = document.createElement("div");
+    row.className = "gr";
+    row.innerHTML = '<input type="email" placeholder="Email" aria-label="Guest email"><button type="button" class="rm" aria-label="Remove guest">✕</button>';
+    row.querySelector("button").onclick = () => {
+      if (rows().length > 1) row.remove();
+      else row.querySelector("input").value = "";
+      limit();
+    };
+    $("one").append(row);
+    limit();
+  };
+  const mode = (list) => {
+    asList = list;
+    $("t1").setAttribute("aria-pressed", !list);
+    $("tl").setAttribute("aria-pressed", list);
+    $("one").hidden = list;
+    $("glist").hidden = !list;
+    rows().forEach((i) => (i.disabled = list)); // hidden boxes must not block Confirm
+    limit();
+  };
+  $("t1").onclick = () => mode(false);
+  $("tl").onclick = () => mode(true);
+  $("more").onclick = () => {
+    addGuest();
+    rows().pop().focus();
+  };
+  const guestList = () =>
+    [...new Set(
+      (asList ? $("glist").value.split(/[\s,;]+/) : rows().map((i) => i.value))
+        .map((s) => s.trim().toLowerCase())
+        .filter(Boolean),
+    )];
+  addGuest();
+
   const month = () => {
     const y = view.getFullYear(),
       m = view.getMonth(),
@@ -109,6 +208,10 @@
   const times = () => {
     $("sd").textContent = sel.toLocaleDateString([], { weekday: "short", day: "numeric", month: "short" });
     const list = byDay[key(sel)] || [];
+    if (loading) {
+      $("ts").innerHTML = "<p>Checking available times…</p>";
+      return;
+    }
     $("ts").innerHTML = list.length
       ? list.map((t) => '<button type="button" data-t="' + t + '">' + tm(t) + "</button>").join("")
       : "<p>No times on this day.</p>";
@@ -145,6 +248,7 @@
     const b = e.target.closest("button");
     if (!b) return;
     slot = +b.dataset.t;
+    $("err").textContent = "";
     $("pick").innerHTML = "<b></b><span></span>";
     $("pick").firstChild.textContent = longLocal(slot);
     $("pick").lastChild.textContent = TZ.replace(/_/g, " ") + " · 30 minutes, online";
@@ -156,10 +260,70 @@
     $("bf").hidden = true;
     $("cb").hidden = false;
   };
-  $("bf").onsubmit = (e) => {
+  // Remove the times already taken in the founder's calendar
+  const refresh = async () => {
+    if (!BOOK_URL) return;
+    try {
+      const r = await (await fetch(BOOK_URL)).json();
+      if (r.ok) group(slots.filter((t) => !r.busy.some(([a, b]) => t < b && t + STEP * 6e4 > a)));
+    } catch (_) {
+      // Keep all times: the server still refuses a taken one.
+    }
+    loading = false;
+    if (!byDay[key(sel)]) {
+      const first = slots.find((t) => byDay[key(new Date(t))]);
+      if (first) {
+        sel = new Date(first);
+        view = new Date(sel.getFullYear(), sel.getMonth(), 1);
+      }
+    }
+    month();
+    times();
+  };
+  const scheduled = (g, meet, guests, invited) => {
+    const info = [
+      ["What", "Indus PMO demo with Gnanaraj Sebastian"],
+      ["When", longLocal(slot) + "\n" + TZ.replace(/_/g, " ") + " · 30 minutes"],
+      ["Who", g("name") + "\n" + g("email")],
+      ["Where", meet || "The meeting link is in your invitation email"],
+      ["Notes", g("message") || "-"],
+    ];
+    // The script returns the guests it invited. If it returns none, say so.
+    if (guests.length)
+      info.push([
+        "Guests",
+        invited && invited.length
+          ? invited.join("\n")
+          : guests.join("\n") + "\nNot invited yet. Please forward your invitation to them.",
+      ]);
+    $("okl").replaceChildren(
+      ...info.flatMap(([k, v]) => {
+        const dt = document.createElement("dt"),
+          dd = document.createElement("dd");
+        dt.textContent = k;
+        if (k === "Where" && /^https:\/\/meet\.google\.com\//.test(v)) {
+          const a = document.createElement("a");
+          a.href = a.textContent = v;
+          a.target = "_blank";
+          a.rel = "noopener";
+          dd.append(a);
+        } else dd.textContent = v;
+        return [dt, dd];
+      }),
+    );
+    $("bf").hidden = true;
+    $("bok").hidden = false;
+    $("okh").focus();
+  };
+  $("bf").onsubmit = async (e) => {
     e.preventDefault();
     const f = new FormData($("bf")),
       g = (k) => (f.get(k) || "").toString().trim();
+    const guests = guestList();
+    if (guests.length > MAX_GUESTS || guests.some((m) => !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m))) {
+      $("err").textContent = "Enter up to " + MAX_GUESTS + " valid guest email addresses.";
+      return;
+    }
     const body = [
       "Demo request",
       "",
@@ -167,11 +331,45 @@
       "India time: " + longHome(slot) + " IST",
       "",
       "Name: " + g("name"),
-      "Company: " + (g("company") || "-"),
       "Email: " + g("email"),
-      "Phone: " + (g("phone") || "-"),
-      "Project: " + (g("message") || "-"),
+      "Notes: " + (g("message") || "-"),
+      "Guests: " + (guests.join(", ") || "-"),
     ].join("\n");
+    let unsure = false;
+    if (BOOK_URL) {
+      $("send").disabled = true;
+      $("send").textContent = "Booking…";
+      $("err").textContent = "";
+      let r;
+      try {
+        // A plain-text body avoids a CORS preflight, which Apps Script cannot answer
+        r = await (await fetch(BOOK_URL, {
+          method: "POST",
+          body: JSON.stringify({ start: slot, ...Object.fromEntries(f), guests }),
+        })).json();
+      } catch (_) {
+        unsure = true;
+      }
+      $("send").disabled = false;
+      $("send").textContent = "Confirm";
+      if (r && r.ok) {
+        scheduled(g, r.meet, guests, r.guests);
+        refresh();
+        return;
+      }
+      if (r && r.error !== "server") {
+        $("err").textContent =
+          r.error === "taken" ? "That time was just booked. Please choose another one."
+          : r.error === "limit" ? "Booking limit reached. Please email " + EMAIL + "."
+          : "Please check your details and the time, then try again.";
+        refresh();
+        return;
+      }
+      unsure = true;
+    }
+    if (unsure)
+      $("bdone").querySelector("p").textContent =
+        "We could not confirm your booking. Check your email for an invitation. If there is none, send these details to " + EMAIL + ".";
     const url =
       "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Demo request: " + longLocal(slot)) +
       "&body=" + encodeURIComponent(body);
@@ -179,9 +377,10 @@
     $("dml").href = url;
     $("bf").hidden = true;
     $("bdone").hidden = false;
-    try {
-      location.href = url;
-    } catch (_) {}
+    if (!unsure)
+      try {
+        location.href = url;
+      } catch (_) {}
   };
   $("dcp").onclick = async () => {
     try {
@@ -193,6 +392,7 @@
   };
   month();
   times();
+  refresh();
 }
 
 }
