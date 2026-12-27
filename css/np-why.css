@@ -331,7 +331,7 @@
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 16px;
 }
 .ml li {
@@ -389,6 +389,8 @@
   background: var(--ink);
 }
 .road {
+  --board: 96px;
+  --van: 184px;
   position: relative;
   height: 120px;
   background: var(--ink);
@@ -401,20 +403,55 @@
   height: 6px;
   background: repeating-linear-gradient(90deg, #fff 0 46px, transparent 46px 84px);
 }
-.road svg {
+/* start and end boards */
+.board {
   position: absolute;
-  top: 2px;
-  left: 0;
-  width: 184px;
-  height: 84px;
-  animation: drv 18s linear infinite;
+  top: 14px;
+  width: var(--board);
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 3px solid var(--ink);
+  outline: 3px solid #fff;
+  border-radius: 6px;
+  font-weight: 850;
+  letter-spacing: 0.1em;
+}
+.board::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: calc(50% - 4px);
+  width: 8px;
+  height: 58px;
+  background: #fff;
+}
+.board.start {
+  left: 16px;
+  background: var(--yel);
+  color: var(--ink);
+}
+.board.end {
+  right: 16px;
+  background: #1b8a4b;
+  color: #fff;
+}
+/* van: drives from START to END */
+.van {
+  position: absolute;
+  z-index: 1;
+  top: calc(84px - var(--van) * 82 / 184);
+  left: calc(var(--board) + 28px);
+  width: var(--van);
+  height: calc(var(--van) * 84 / 184);
+  animation: drv 14s linear infinite;
 }
 @keyframes drv {
   from {
-    transform: translateX(-200px);
+    left: calc(var(--board) + 28px);
   }
   to {
-    transform: translateX(100vw);
+    left: calc(100% - var(--board) - var(--van) - 28px);
   }
 }
 
@@ -430,6 +467,11 @@
 }
 
 /* ===== Responsive ===== */
+@media (min-width: 901px) and (max-width: 1200px) {
+  .ml {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
 @media (max-width: 900px) {
   .wy .top,
   .pcs,
@@ -463,6 +505,13 @@
   }
 }
 @media (max-width: 520px) {
+  .road {
+    --board: 62px;
+    --van: 112px;
+  }
+  .board {
+    font-size: 13px;
+  }
   .cred {
     gap: 8px;
   }
@@ -475,7 +524,52 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .road svg {
-    left: 38%;
+  .van {
+    animation: none;
   }
+}
+/* ===== 3D industries scene (np-3d.js) ===== */
+.pano[hidden] {
+  display: none;
+}
+.i3d-stage {
+  height: clamp(380px, 72vh, 640px);
+}
+.i3d-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+.i3d-tabs {
+  background: #06309a;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 12px;
+}
+.i3d-tabs button {
+  min-height: 44px;
+  padding: 0 22px;
+  border: 2px solid #ffffff59;
+  border-radius: 40px;
+  background: none;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.i3d-tabs button:hover {
+  background: #ffffff26;
+}
+.i3d-tabs button[aria-pressed="true"] {
+  background: var(--yel);
+  border-color: var(--yel);
+  color: var(--ink);
+}
+/* time left on the current slide */
+.i3d-tabs button[aria-pressed="true"] {
+  background: linear-gradient(var(--ink) 0 0) 0 100% / calc(var(--p, 0) * 100%) 5px no-repeat var(--yel);
+  overflow: hidden;
 }

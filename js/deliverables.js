@@ -10,9 +10,9 @@
       [
         ["Scope Statement", "Project scope and deliverables."],
         ["BOQ", "Original Bill of Quantities."],
-        ["WBS", "Work Breakdown Structure."],
-        ["WBS Dictionary", "Details of every activity."],
-        ["Verified BOQ", "WBS-linked verified quantities."],
+        ["Activity", "Work Breakdown Structure."],
+        ["Activity Dictionary", "Details of every activity."],
+        ["Verified BOQ", "Activity-linked verified quantities."],
         ["Validation", "Verification and approval records."],
         ["Scope Baseline", "Approved scope reference."],
         ["Performance Report", "Planned versus actual scope."],
@@ -23,7 +23,7 @@
       "A schedule built on your approved scope",
       "What gets built, in what order and by when.",
       [
-        ["Activity Register & Sequencing", "WBS-based activities and their logical relationships."],
+        ["Activity Register & Sequencing", "Activity-based activities and their logical relationships."],
         ["Resource Requirements", "Manpower, equipment, materials and other resources required."],
         ["Resource Availability", "Available resources versus planned requirements."],
         ["Duration Estimates", "Activity duration based on quantity, productivity and working calendar."],
@@ -38,11 +38,11 @@
       "A cost budget locked before the money moves",
       "What the work should cost, and what it is actually costing.",
       [
-        ["Cost Estimate", "WBS activity-wise estimated quantities, resource requirements, rates and estimated cost."],
+        ["Cost Estimate", "Activity activity-wise estimated quantities, resource requirements, rates and estimated cost."],
         ["Resource Cost & Rate Register", "Labour, materials, equipment, subcontractor and transportation rates."],
         ["Cost Budget", "Activity-wise internal budget and overall project budget allocation."],
         ["Cost Validation", "Verification of quantities, rates, calculations and budget readiness."],
-        ["Cost Baseline", "Locked, approved time-phased cost budget for each WBS activity."],
+        ["Cost Baseline", "Locked, approved time-phased cost budget for each Activity activity."],
         [
           "Cost Commitment & Actual Expenditure",
           "Purchase orders, work orders, commitments, invoices and actual spend.",
@@ -57,7 +57,7 @@
       "Whether the work meets the specification, with the proof kept in one place.",
       [
         ["Quality Plan", "Quality standards, acceptance criteria, roles and responsibilities."],
-        ["Inspection & Test Plan (ITP)", "WBS activity-wise inspections, tests, hold points and witness points."],
+        ["Inspection & Test Plan (ITP)", "Activity activity-wise inspections, tests, hold points and witness points."],
         ["Material Approval Register", "Material submittals, samples, test certificates and approval status."],
         ["Inspection Request Register", "Inspection requests, results and client or consultant sign-off."],
         ["Test Records", "Site and laboratory test results against the specification."],
@@ -75,7 +75,7 @@
           "Safety Plan & Policy",
           "Project safety plan, policy, roles, responsibilities and applicable site safety rules.",
         ],
-        ["Hazard Identification & Risk Assessment", "WBS activity-wise hazards, risk ratings and control measures."],
+        ["Hazard Identification & Risk Assessment", "Activity activity-wise hazards, risk ratings and control measures."],
         [
           "Method Statement & Permit to Work",
           "Safe work methods and permits for excavation, working at height, hot work and lifting.",
@@ -101,7 +101,7 @@
       "Every bill built on approved quantities",
       "How you get paid by the client (cards 1 to 4) and how you pay your subcontractors (cards 5 to 7).",
       [
-        ["Client JMR", "WBS-wise joint measurements, client verification, signatures and approval status."],
+        ["Client JMR", "Activity-wise joint measurements, client verification, signatures and approval status."],
         [
           "Client RA Bill Preparation & Validation",
           "Bill preparation using approved JMR quantities and BOQ rates from Scope.",
@@ -138,7 +138,7 @@
         ],
         [
           "Material Requirement Request",
-          "Execution team’s WBS-wise material requests, quantities, specifications, locations and required-at-site dates.",
+          "Execution team’s Activity-wise material requests, quantities, specifications, locations and required-at-site dates.",
         ],
         [
           "Purchase Requisition & Approval",
@@ -146,7 +146,7 @@
         ],
         [
           "Validation",
-          "Verify quantities, specifications, WBS requirements, stock availability, existing commitments and approved budget before ordering.",
+          "Verify quantities, specifications, Activity requirements, stock availability, existing commitments and approved budget before ordering.",
         ],
         [
           "Purchase Order / Work Order",
@@ -168,11 +168,11 @@
       "Who and what the project needs, compared with what is actually on site.",
       [
         ["Resource Calendar", "Working days, shifts, holidays and availability windows for manpower and equipment."],
-        ["RACI Matrix", "Responsible, Accountable, Consulted and Informed roles for each WBS activity."],
+        ["RACI Matrix", "Responsible, Accountable, Consulted and Informed roles for each Activity activity."],
         ["Team Charter", "Team roles, ground rules, decision-making, communication norms and conflict resolution."],
         [
           "Resource Requirements & Availability",
-          "WBS-wise resources required versus resources available, with shortfalls.",
+          "Activity-wise resources required versus resources available, with shortfalls.",
         ],
         [
           "Resource Register",
@@ -180,7 +180,7 @@
         ],
         [
           "Resource Deployment & Utilisation",
-          "Daily actual deployment to WBS activities, attendance, idle time and utilisation.",
+          "Daily actual deployment to Activity activities, attendance, idle time and utilisation.",
         ],
         [
           "Resource Validation",
@@ -197,7 +197,7 @@
       "See problems coming before they hit the project",
       "What could go wrong, who owns it and what is being done about it.",
       [
-        ["Risk Register", "Risk ID, description, WBS reference, category, cause, impact and owner."],
+        ["Risk Register", "Risk ID, description, Activity reference, category, cause, impact and owner."],
         ["Risk Identification & Assessment", "Identify threats and opportunities and assess their potential effects."],
         ["Risk Analysis & Prioritization", "Evaluate risk exposure and establish priority."],
         [
@@ -251,7 +251,7 @@
       "One place for every project report",
       "The daily site entries, turned into the updates people ask for.",
       [
-        ["Daily Progress Report (DPR)", "WBS-wise daily progress records, validated quantities and consolidated DPR."],
+        ["Daily Progress Report (DPR)", "Activity-wise daily progress records, validated quantities and consolidated DPR."],
         ["Weekly Progress Report", "Weekly planned versus actual progress, achievements and execution status."],
         [
           "Monthly Progress & Forecast Report",
@@ -286,7 +286,7 @@
       [
         [
           "Execution Completion Report",
-          "WBS-wise work completion, final quantities, outstanding activities and execution clearance.",
+          "Activity-wise work completion, final quantities, outstanding activities and execution clearance.",
         ],
         [
           "Quality Completion & Punch List Register",
@@ -324,7 +324,7 @@
     "Where the project is run",
     "Three more items in your dashboard menu.",
     [
-      ["Daily Progress Report", "Your site team enters the day’s work by WBS code. You get the report daily."],
+      ["Daily Progress Report", "Your site team enters the day’s work by Activity Code. You get the report daily."],
       ["Contractor ledger", "Every contractor and job, each with its own job number."],
       ["PMIS documents", "All project documents, kept in one place."],
     ],
@@ -351,7 +351,7 @@
     ["Schedule|Calendar|Duration", "cal"],
     ["Request|RFI|Channel|Meeting|Correspondence|Review", "ask"],
     ["Team|Stakeholder|Deployment|Training|Availability|Vendor", "ppl"],
-    ["WBS|Sequencing", "tree"],
+    ["Activity|Sequencing", "tree"],
     ["Register|Records|BOQ|ledger", "list"],
     ["", "doc"],
   ];
