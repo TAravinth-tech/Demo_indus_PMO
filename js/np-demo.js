@@ -47,7 +47,7 @@
 <aside class="fc">
 <div class="av" aria-hidden="true">GS</div>
 <h3>Gnanaraj Sebastian</h3>
-<p class="role">Founder, Indus PMO</p>
+<p class="role">Founder &amp; Managing Director (Indus PMO)</p>
 <p>36+ years on industrial, commercial, residential, bridge and road projects. PMI member since 2008 and PMP certified. He oversees every project personally.</p>
 <ul><li>He’ll ask about your project and how you report today</li><li>You’ll see the dashboard set up for a project like yours</li><li>You leave with a clear next step</li></ul>
 <a class="li" href="https://www.linkedin.com/company/indus-pmo/" target="_blank" rel="noopener">Indus PMO on LinkedIn</a>
